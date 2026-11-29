@@ -8,7 +8,7 @@ import (
 )
 
 var (
-	Info = log.New(os.Stderr, color.BlueString("[info]"), log.Ldate)
+	Info = log.New(os.Stderr, color.BlueString("[info] "), log.Ldate)
 	Err  = log.New(os.Stderr, color.RedString("[error] "), log.Ldate|log.Lshortfile)
 	Warn = log.New(os.Stderr, color.YellowString("[warn] "), log.Ldate|log.Lshortfile)
 )
