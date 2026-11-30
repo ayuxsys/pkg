@@ -13,7 +13,7 @@ func TempFilePath() (string, func()) {
 	return tmpFile, func() { os.Remove(tmpFile) }
 }
 
-// MustPathToSlice reads newline-separated lines from an os.File and returns them as a slice of strings.
+// MustPathToSlice reads newline-separated lines from a file path and returns them as a slice of strings.
 // It panics if an error occurs while reading the file.
 func MustPathToSlice(path string) []string {
 	file, err := os.Open(path)
