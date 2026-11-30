@@ -2,8 +2,16 @@ package file
 
 import (
 	"bufio"
+	"crypto/rand"
 	"os"
+	"path/filepath"
 )
+
+// TempFilePath returns a temporary file path and a cleanup function.
+func TempFilePath() (string, func()) {
+	tmpFile := filepath.Join(os.TempDir(), rand.Text())
+	return tmpFile, func() { os.Remove(tmpFile) }
+}
 
 // MustPathToSlice reads newline-separated lines from an os.File and returns them as a slice of strings.
 // It panics if an error occurs while reading the file.
