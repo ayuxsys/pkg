@@ -5,6 +5,7 @@ import (
 	"os"
 
 	"github.com/fatih/color"
+	"golang.org/x/term"
 )
 
 var (
@@ -14,3 +15,14 @@ var (
 	Debug = log.New(os.Stderr, color.MagentaString("[debug] "), 0)
 	OK    = log.New(os.Stderr, color.GreenString("[ok] "), 0)
 )
+
+func init() {
+	if !term.IsTerminal(int(os.Stderr.Fd())) {
+		// stderr is redirected remove ansii colors
+		Info.SetPrefix("[info] ")
+		Err.SetPrefix("[error] ")
+		Warn.SetPrefix("[warn] ")
+		Debug.SetPrefix("[debug] ")
+		OK.SetPrefix("[ok] ")
+	}
+}
