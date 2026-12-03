@@ -13,7 +13,7 @@ func SetErrOutputFile(path string) func() {
 		Err.Fatalf("failed to open error log file %q: %v", path, err)
 	}
 
-	Err.SetOutput(io.MultiWriter(os.Stderr, file))
+	Err.SetOutput(io.MultiWriter(os.Stderr, StripANSIWriter{file}))
 
 	return func() { file.Close() }
 }
