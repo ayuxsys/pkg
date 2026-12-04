@@ -1,5 +1,7 @@
 package slice
 
+import "strconv"
+
 // DeDupe removes duplicate entries from a slice and returns the new unique slice
 func DeDupe[T comparable](slice []T) (out []T) {
 	seen := make(map[T]struct{})
@@ -13,4 +15,13 @@ func DeDupe[T comparable](slice []T) (out []T) {
 	}
 
 	return
+}
+
+// IntToString converts an int slice to string slice
+func IntToString(s []int) []string {
+	result := make([]string, len(s))
+	for _, i := range s {
+		result = append(result, strconv.Itoa(i))
+	}
+	return result
 }
