@@ -4,6 +4,8 @@ import (
 	"io"
 	"os/exec"
 	"strings"
+
+	"github.com/ayuxsys/pkg/log"
 )
 
 type Shell struct {
@@ -20,5 +22,6 @@ func (s Shell) Execute(args ...string) error {
 	cmd.Stdout = s.Stdout
 	cmd.Stderr = s.Stderr
 
+	log.Info.Printf("running command: %q", cmd.String())
 	return cmd.Run()
 }
