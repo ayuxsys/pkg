@@ -5,7 +5,18 @@ import (
 	"crypto/rand"
 	"os"
 	"path/filepath"
+	"strings"
 )
+
+// TempFileWithPattern returns a temporary file path and a cleanup function.
+// pattern is the name of filename to create if pattern includes a “*”, it's replaced by a random string.
+func TempFileWithPattern(pattern string) (string, func()) {
+	file := filepath.Join(
+		os.TempDir(),
+		strings.Replace(pattern, "*", rand.Text(), 1),
+	)
+	return file, func() { os.Remove(file) }
+}
 
 // TempFilePath returns a temporary file path and a cleanup function.
 func TempFilePath() (string, func()) {
