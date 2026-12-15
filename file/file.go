@@ -8,6 +8,24 @@ import (
 	"strings"
 )
 
+// GenerateTempFilePaths generates temporary file paths from the given patterns
+// and returns them along with a cleanup function.
+// The first "*" in each pattern is replaced with a random string.
+// The cleanup function removes all generated files.
+func GenerateTempFilePaths(patterns ...string) ([]string, func()) {
+	filePaths := []string{}
+	cleanup := func() {
+		for _, filePath := range filePaths {
+			os.Remove(filePath)
+		}
+	}
+	for _, pattern := range patterns {
+		file := strings.Replace(pattern, "*", rand.Text(), 1)
+		filePaths = append(filePaths, file)
+	}
+	return filePaths, cleanup
+}
+
 // TempFileWithPattern returns a temporary file path and a cleanup function.
 // pattern is the name of filename to create if pattern includes a “*”, it's replaced by a random string.
 func TempFileWithPattern(pattern string) (string, func()) {
