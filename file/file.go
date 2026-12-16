@@ -6,7 +6,16 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+
+	"github.com/ayuxsys/pkg/log"
 )
+
+func MustWrite(name string, data []byte) {
+	if err := os.WriteFile(name, data, 0644); err != nil {
+		panic(err)
+	}
+	log.Info.Println("saved", name)
+}
 
 // GenerateTempFilePaths generates temporary file paths from the given patterns
 // and returns them along with a cleanup function.
