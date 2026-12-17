@@ -10,6 +10,19 @@ import (
 	"github.com/ayuxsys/pkg/log"
 )
 
+func MustWriteSecret(path string, secret []byte) {
+	if err := WriteSecret(path, secret); err != nil {
+		panic(err)
+	}
+	log.Info.Println("saved", path)
+}
+
+// WriteSecret writes a secret to the provided path
+// the written file can only be viewed or changed by the owner
+func WriteSecret(path string, secret []byte) error {
+	return os.WriteFile(path, secret, 0600)
+}
+
 func MustWrite(name string, data []byte) {
 	if err := os.WriteFile(name, data, 0644); err != nil {
 		panic(err)
