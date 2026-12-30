@@ -27,7 +27,7 @@ func Copy(src, dst string) error {
 	}
 	defer df.Close()
 
-	_, err = io.Copy(sf, df)
+	_, err = io.Copy(df, sf)
 
 	return err
 }
